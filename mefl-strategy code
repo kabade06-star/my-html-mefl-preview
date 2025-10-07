@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotherEarth Farmlands Enterprise Marketing Plan</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons for aesthetic enhancement -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom Tailwind Configuration & Variables */
+        :root {
+            --color-primary: 92 122 83; /* Rich Green */
+            --color-accent: 251 191 36; /* Amber/Saffron */
+        }
+        
+        /* Apply Inter font globally and reset box-sizing */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcfbf8; /* Very Light Cream/Earthy Base */
+            color: #3f3f46; /* Stone 700 */
+            scroll-behavior: smooth;
+        }
+
+        /* Custom CSS Animations for Dynamics (Entrance/Scroll Effect) */
+        [data-animate] {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, transform;
+        }
+
+        [data-animate].is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Keyframe for subtle title movement (for the main header) */
+        @keyframes subtle-move {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        .animated-title {
+            animation: subtle-move 4s ease-in-out infinite;
+        }
+
+        /* Card Hover Effect (Simulated Page Fold/Lift) */
+        .card-lift {
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        .card-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(var(--color-primary) / 0.1), 0 4px 6px rgba(var(--color-primary) / 0.1);
+        }
+
+        /* Parallax effect for the hero section */
+        .hero-parallax {
+            background-attachment: fixed;
+            background-position: center top;
+            background-repeat: no-repeat;
+            background-size: cover;
+            /* Placeholder for a lush green/farmland image */
+            background-image: url('https://placehold.co/1920x600/6b9075/fcfbf8?text=MotherEarth+Farmlands');
+        }
+
+        /* Specific styling for the thematic divider */
+        .thematic-divider {
+            height: 2px;
+            background: linear-gradient(to right, 
+                transparent, 
+                rgb(var(--color-primary)) 20%, 
+                rgb(var(--color-accent)) 50%, 
+                rgb(var(--color-primary)) 80%, 
+                transparent);
+        }
+
+        /* Tailwind specific customization for easy use */
+        .text-accent { color: rgb(var(--color-accent)); }
+        .bg-primary-green { background-color: rgb(var(--color-primary) / 0.1); }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Hero Section with Parallax Effect -->
+    <header class="hero-parallax h-[60vh] md:h-[70vh] flex items-center justify-center p-4">
+        <div class="text-center bg-white/80 backdrop-blur-sm p-8 md:p-12 rounded-2xl shadow-2xl max-w-4xl border-b-8 border-amber-400" data-animate>
+            
+            <!-- Logo Inclusion - Embedded SVG for 100% reliability -->
+            <div class="mx-auto mb-6 w-36 md:w-48 flex justify-center items-center">
+                <svg viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+                    <!-- Left Hand (Golden/Orange Gradient) -->
+                    <defs>
+                        <linearGradient id="handGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:rgb(255,193,7);stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:rgb(255,152,0);stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M 0 35 C 10 25, 30 20, 40 30 L 40 40 C 30 40, 10 45, 0 35 Z" fill="url(#handGradient)"/>
+                    <!-- Right Hand (Golden/Orange Gradient, mirrored) -->
+                    <path d="M 100 35 C 90 25, 70 20, 60 30 L 60 40 C 70 40, 90 45, 100 35 Z" fill="url(#handGradient)"/>
+                    
+                    <!-- Globe (Blue) -->
+                    <circle cx="50" cy="35" r="12" fill="#3B82F6"/>
+                    <circle cx="50" cy="35" r="11" stroke="#BFDBFE" stroke-width="0.5" fill="none"/>
+                    <!-- Grid Lines -->
+                    <path d="M 50 23 L 50 47 M 38 35 L 62 35 M 42 35 A 8 10 0 0 1 58 35 M 42 35 A 8 10 0 0 0 58 35" stroke="#BFDBFE" stroke-width="0.5" fill="none"/>
+
+                    <!-- Leaves (Green) -->
+                    <path d="M 45 40 C 42 45, 45 50, 50 48 L 50 40 Z" fill="#10B981"/>
+                    <path d="M 55 40 C 58 45, 55 50, 50 48 L 50 40 Z" fill="#059669"/>
+                    <path d="M 48 38 C 45 43, 48 48, 53 46 L 53 38 Z" fill="#10B981"/>
+                    
+                    <!-- Text (MOTHER EARTH Managed Farmlands) - Simplified for SVG embedding size -->
+                    <text x="50" y="58" font-family="Inter, sans-serif" font-size="5" fill="#3f3f46" font-weight="bold" text-anchor="middle">MOTHER EARTH FARMLANDS</text>
+                </svg>
+            </div>
+            
+            <h1 class="text-4xl md:text-6xl font-extrabold text-stone-800 mb-2 animated-title">
+                "Enterprise" Digital Marketing Plan
+            </h1>
+            <p class="text-xl md:text-3xl font-medium text-green-700">
+                MotherEarth Farmlands: Festive Season 2025
+            </p>
+            <div class="mt-4 text-sm md:text-lg text-stone-600 space-y-1 font-semibold">
+                <p>Target Audience: <span class="text-amber-600">Bangalore HNI Professionals (₹10L+)</span></p>
+                <p>Plan Duration: <span class="text-red-600">Oct 10th - Oct 30th (Ayudha Puja to Diwali)</span></p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-12 md:py-20 max-w-6xl">
+        
+        <!-- Introduction & Plan Overview -->
+        <section class="mb-16 md:mb-24" data-animate>
+            <h2 class="text-3xl md:text-4xl font-bold text-stone-800 mb-6 border-l-4 border-green-700 pl-4">
+                The Trust & Lifestyle Pillar
+            </h2>
+            <p class="text-lg md:text-xl leading-relaxed text-stone-700">
+                The content strategy moves past simple plot sales to selling a **lifestyle dividend** and a **secured investment**. All content leverages a clear Indian aesthetic, connecting farming and property ownership to the festive themes of prosperity and new beginnings, specifically targeting the high-income demographic's desire for **Legacy, Wealth Appreciation, and Weekend Leisure**.
+            </p>
+        </section>
+
+        <div class="thematic-divider my-12"></div>
+
+        <!-- 1. Social Media: Ad Banners and Reels -->
+        <section class="mb-16 md:mb-24">
+            <h2 class="text-3xl md:text-4xl font-bold text-stone-800 mb-10 text-center" data-animate>
+                1. Social Media: The Trust & Lifestyle Pillar
+            </h2>
+
+            <!-- Festival Ad Banners -->
+            <h3 class="text-2xl font-semibold text-green-700 mb-6 border-b pb-2" data-animate>
+                Festive Ad Banners (High Emotion, High Urgency)
+            </h3>
+            <div class="grid md:grid-cols-2 gap-8">
+                
+                <div class="card-lift p-6 bg-white rounded-xl border border-amber-400/50 shadow-lg" data-animate>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <i data-lucide="sun-dim" class="text-amber-500 w-8 h-8"></i>
+                        <h4 class="text-xl font-bold text-stone-800">Oct 11 – Ayudha Puja (Honoring Assets)</h4>
+                    </div>
+                    <p class="text-base font-semibold text-stone-600 mb-2">Text Overlay:</p>
+                    <p class="text-lg font-extrabold text-green-700 mb-4 bg-primary-green p-3 rounded-lg">"This Ayudha Puja, We Honor the Hands That Grow Your Wealth."</p>
+                    <p class="text-sm leading-relaxed text-stone-600 border-l-2 border-amber-500 pl-3">
+                        <span class="font-bold">Caption:</span> "We believe true growth starts at the roots... 100% managed, 0% hassle, 10X potential. Visit MotherEarth this weekend to experience the devotion that goes into your investment. <span class="font-mono text-green-700">#AyudhaPuja #ManagedFarmland #WealthAppreciation</span>"
+                    </p>
+                </div>
+
+                <div class="card-lift p-6 bg-white rounded-xl border border-green-700/50 shadow-lg" data-animate>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <i data-lucide="trophy" class="text-green-700 w-8 h-8"></i>
+                        <h4 class="text-xl font-bold text-stone-800">Oct 12 – Vijayadashami (Dussehra)</h4>
+                    </div>
+                    <p class="text-base font-semibold text-stone-600 mb-2">Text Overlay:</p>
+                    <p class="text-lg font-extrabold text-green-700 mb-4 bg-primary-green p-3 rounded-lg">"Vijayadashami: Celebrate Your Victory of Choosing a Legacy That Grows."</p>
+                    <p class="text-sm leading-relaxed text-stone-600 border-l-2 border-amber-500 pl-3">
+                        <span class="font-bold">Caption:</span> "This Dussehra, celebrate the triumph of smart investment. Choose a tangible asset—managed farmland... Book a free consultation and site visit this week. <span class="font-mono text-green-700">#Dussehra #LegacyAsset #InvestmentGrowth</span>"
+                    </p>
+                </div>
+
+                <div class="card-lift p-6 bg-white rounded-xl border border-amber-400/50 shadow-lg" data-animate>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <i data-lucide="wheat" class="text-amber-500 w-8 h-8"></i>
+                        <h4 class="text-xl font-bold text-stone-800">Oct 17 – Kati Bihu / Harvest Day</h4>
+                    </div>
+                    <p class="text-base font-semibold text-stone-600 mb-2">Text Overlay:</p>
+                    <p class="text-lg font-extrabold text-green-700 mb-4 bg-primary-green p-3 rounded-lg">"Your Harvest Has Arrived. Witness Your Investment Grow."</p>
+                    <p class="text-sm leading-relaxed text-stone-600 border-l-2 border-amber-500 pl-3">
+                        <span class="font-bold">Caption:</span> "It's harvest time! Unlike traditional investing, you see and taste your returns... Experience the fulfillment of true ownership. <span class="font-mono text-green-700">#KatiBihu #CoFarmerLife #PassiveIncome</span>"
+                    </p>
+                </div>
+
+                <div class="card-lift p-6 bg-white rounded-xl border border-green-700/50 shadow-lg" data-animate>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <i data-lucide="lamp" class="text-green-700 w-8 h-8"></i>
+                        <h4 class="text-xl font-bold text-stone-800">Oct 29 – Diwali (Pre-Festival Teaser)</h4>
+                    </div>
+                    <p class="text-base font-semibold text-stone-600 mb-2">Text Overlay:</p>
+                    <p class="text-lg font-extrabold text-green-700 mb-4 bg-primary-green p-3 rounded-lg">"This Diwali, Light Up Your Life with a Piece of Nature."</p>
+                    <p class="text-sm leading-relaxed text-stone-600 border-l-2 border-amber-500 pl-3">
+                        <span class="font-bold">Caption:</span> "This festive season, find peace away from the city's noise... Discover our special Diwali offer for the new Coconut Grove Phase 2. <span class="font-mono text-green-700">#DiwaliTeaser #FarmStay #LuxuryInvestment</span>"
+                    </p>
+                </div>
+            </div>
+
+            <!-- Product/Service Reels -->
+            <h3 class="text-2xl font-semibold text-green-700 mt-12 mb-6 border-b pb-2" data-animate>
+                Product/Service Reels (Video Storytelling for HNI)
+            </h3>
+            <div class="space-y-6">
+                <div class="p-5 bg-green-50 rounded-xl border border-green-700/50" data-animate>
+                    <h4 class="text-xl font-bold text-green-800 mb-2">Reel: “The Life of a Co-Farmer” (Lifestyle Hook)</h4>
+                    <p class="text-sm italic text-stone-500">Focus: Zero-maintenance reality, resort amenities, and family leisure.</p>
+                    <ul class="list-disc list-inside text-stone-600 text-sm ml-4 mt-2 space-y-1">
+                        <li><span class="font-semibold">Hook (0-5s):</span> Fast cuts (City Traffic → Laptop → Sandalwood Tree → Co-Farmer smiling). Overlay: <span class="text-accent font-bold">"From Boardroom to Backyard: The Smart Way to Own a Farm."</span></li>
+                        <li><span class="font-semibold">Middle (5-25s):</span> Showcase automated systems, resort pool, children's play, and agronomist consultation.</li>
+                        <li><span class="font-semibold">CTA (25-30s):</span> Co-Farmer holding produce. Screen: "Lifestyle + Legacy: Book Your Free Site Visit Now!"</li>
+                    </ul>
+                </div>
+                <div class="p-5 bg-green-50 rounded-xl border border-green-700/50" data-animate>
+                    <h4 class="text-xl font-bold text-green-800 mb-2">Reel: “Meet Our MD – Mr. Chandrappa” (Trust Hook)</h4>
+                    <p class="text-sm italic text-stone-500">Focus: Personal guarantee, clear titles, and integrity.</p>
+                    <ul class="list-disc list-inside text-stone-600 text-sm ml-4 mt-2 space-y-1">
+                        <li><span class="font-semibold">Scene 1 (0-3s):</span> Mr. Chandrappa in traditional kurta in front of a majestic Mango Grove.</li>
+                        <li><span class="font-semibold">Script/Text:</span> <span class="text-accent font-bold">"'Every plot is my personal guarantee.'</span> - Mr. Chandrappa, MD. Full ownership, clear titles, no hidden fees."</li>
+                        <li><span class="font-semibold">Caption:</span> "Invest with integrity, backed by a personal guarantee. <span class="font-mono text-green-700">#TrustworthyRealEstate #MrChandrappa</span>"</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <div class="thematic-divider my-12"></div>
+
+        <!-- 3. Paid Ads: Copy and Targeting -->
+        <section class="mb-16 md:mb-24">
+            <h2 class="text-3xl md:text-4xl font-bold text-stone-800 mb-10 text-center" data-animate>
+                3. Paid Ads: Precision Targeting (Meta & Google)
+            </h2>
+
+            <!-- Meta Ads Strategy -->
+            <div class="bg-primary-green p-6 md:p-8 rounded-xl mb-8 card-lift" data-animate>
+                <div class="flex items-center space-x-3 mb-4">
+                    <i data-lucide="facebook" class="text-green-700 w-8 h-8"></i>
+                    <h3 class="text-2xl font-semibold text-green-800">Meta Ads (Facebook/Instagram)</h3>
+                </div>
+                <p class="text-sm leading-relaxed text-stone-700 mb-4">
+                    Meta is critical for **visual storytelling** (Reels/Video Carousel) and reaching the specific HNI demographic based on Estimated Income, Job Titles (Director, VP, Architect), High-End Device Usage, and Interests (Luxury Goods, Mutual Funds).
+                </p>
+                <div class="grid md:grid-cols-2 gap-4 mt-4">
+                    <div class="p-4 border-l-4 border-amber-500 bg-white/70 rounded-md">
+                        <p class="font-bold text-stone-800">Ad Copy 1 (Investment/Luxury - Sandalwood)</p>
+                        <p class="text-sm italic text-stone-600 mt-1">Primary Text: "Your financial portfolio deserves an asset as precious as Sandalwood... Promise up to 10X returns."</p>
+                        <p class="text-xs font-mono text-green-700 mt-1">Headline: Sandalwood Springs: The 10X Investment Dividend.</p>
+                        <p class="text-xs font-mono text-red-500">CTA: Download Offer</p>
+                    </div>
+                    <div class="p-4 border-l-4 border-amber-500 bg-white/70 rounded-md">
+                        <p class="font-bold text-stone-800">Ad Copy 2 (Lifestyle/Family - Coconut Grove)</p>
+                        <p class="text-sm italic text-stone-600 mt-1">Primary Text: "Tired of noise? Buy a luxury weekend getaway that pays for itself... Perfect for your family's Diwali escape."</p>
+                        <p class="text-xs font-mono text-green-700 mt-1">Headline: Weekend Escape, Wealth Growth. Coconut Grove Phase 2.</p>
+                        <p class="text-xs font-mono text-red-500">CTA: Book Site Visit</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Google Ads Strategy -->
+            <div class="bg-white p-6 md:p-8 rounded-xl border border-stone-200 card-lift" data-animate>
+                <div class="flex items-center space-x-3 mb-4">
+                    <i data-lucide="search" class="text-amber-500 w-8 h-8"></i>
+                    <h3 class="text-2xl font-semibold text-stone-800">Google Ads (Search & Display)</h3>
+                </div>
+                <p class="text-sm leading-relaxed text-stone-700 mb-4">
+                    Google Ads captures **immediate, bottom-of-funnel intent**. We target high-value users actively searching for managed farmland to directly compete with key rivals.
+                </p>
+                <div class="p-4 border-l-4 border-green-700 bg-primary-green rounded-md">
+                    <p class="font-bold text-green-800">Key Search Ad:</p>
+                    <p class="text-sm font-mono text-stone-700 mt-1">Headline 1: Managed Farmland for HNI | 10X Potential</p>
+                    <p class="text-sm font-mono text-stone-700">Headline 2: Clear Titles, Personal MD Guarantee</p>
+                    <p class="text-sm italic text-stone-600 mt-2">Keywords: <span class="font-semibold">managed farmland for sale Bangalore, sandalwood investment Bangalore, farmland near Bangalore for investment HNI, Hosachiguru competitors.</span></p>
+                </div>
+            </div>
+        </section>
+
+        <div class="thematic-divider my-12"></div>
+
+        <!-- 4. Outreach: Scripts and Messages -->
+        <section class="mb-16 md:mb-24">
+            <h2 class="text-3xl md:text-4xl font-bold text-stone-800 mb-10 text-center" data-animate>
+                4. Outreach: Conversion Scripts
+            </h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="p-6 bg-white rounded-xl shadow-lg border-t-4 border-green-700 card-lift" data-animate>
+                    <h3 class="text-xl font-bold text-green-800 mb-3">Bulk Telecalling Script (Warm Leads)</h3>
+                    <p class="text-sm italic text-stone-500 mb-2">Focus: Authority (MD Guarantee) and Triage.</p>
+                    <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 text-sm leading-snug">
+                        <p><span class="font-semibold">Caller:</span> "...regarding your recent inquiry on our Bangalore Sandalwood Springs project... Mr. Chandrappa, personally guarantees clear titles."</p>
+                        <p class="mt-2"><span class="font-semibold text-red-600">IVR-Style Triage:</span> "Press 1 to schedule a 15-minute Zoom call... Press 2 to book a free, guided weekend visit..."</p>
+                    </div>
+                </div>
+                <div class="p-6 bg-white rounded-xl shadow-lg border-t-4 border-amber-500 card-lift" data-animate>
+                    <h3 class="text-xl font-bold text-stone-800 mb-3">WhatsApp Campaign Message (20 sec read)</h3>
+                    <p class="text-sm italic text-stone-500 mb-2">Focus: Urgency, Product mix, and CTA.</p>
+                    <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 text-sm leading-snug">
+                        <p>🌾 <span class="font-semibold text-green-700">Diwali Wealth Builder Alert!</span> MotherEarth Farmlands offers managed plots (Mango, Sandalwood, Coconut) for professionals. 10X appreciation potential & luxury resort amenities. Limited festive slots for site visits. Book Free Visit/Download Brochure: [Link]. <span class="font-mono text-amber-600">#FarmlandInvestment</span></p>
+                    </div>
+                </div>
+            </div> <!-- End of grid for Outreach -->
+        </section> <!-- End of Section 4 -->
+        
+        <div class="thematic-divider my-12"></div>
+
+        <!-- 5. Ecommerce Creation & Optimisation -->
+        <section class="mb-16 md:mb-24">
+            <h2 class="text-3xl md:text-4xl font-bold text-stone-800 mb-10 text-center" data-animate>
+                5. Ecommerce & Lead Management
+            </h2>
+            
+            <div class="space-y-8">
+                <!-- Social Commerce -->
+                <div class="p-6 bg-primary-green rounded-xl shadow-lg card-lift" data-animate>
+                    <div class="flex items-center space-x-3 mb-3">
+                        <i data-lucide="shopping-cart" class="text-green-700 w-6 h-6"></i>
+                        <h3 class="text-xl font-bold text-green-800">Core Social Commerce (Instagram/Facebook/WhatsApp Business)</h3>
+                    </div>
+                    <p class="text-sm leading-relaxed text-stone-700 mb-2">
+                        <span class="font-semibold">Effectiveness:</span> Extremely High. Visuals of resorts and farms are perfectly suited for Instagram for Discovery and Nurturing.
+                    </p>
+                    <ul class="list-disc list-inside text-sm text-stone-600 ml-4 space-y-1">
+                        <li><span class="font-semibold">Cost:</span> Zero commission; cost is entirely the ₹15,000/day Meta Ad budget.</li>
+                        <li><span class="font-semibold">Optimization:</span> Use <span class="text-amber-600">WhatsApp Catalogue</span> to list the four projects as "Products." Use the weekly WhatsApp budget for status updates (Diwali offer, latest harvest photos) to existing warm leads.</li>
+                    </ul>
+                </div>
+
+                <!-- Specialized & General Portals -->
+                <div class="p-6 bg-white rounded-xl shadow-lg border border-stone-200 card-lift" data-animate>
+                    <div class="flex items-center space-x-3 mb-3">
+                        <i data-lucide="building-2" class="text-amber-500 w-6 h-6"></i>
+                        <h3 class="text-xl font-bold text-stone-800">Specialized & General Portals (MagicBricks, 99Acres)</h3>
+                    </div>
+                    <p class="text-sm leading-relaxed text-stone-700 mb-2">
+                        <span class="font-semibold">Effectiveness:</span> Moderate, valuable for capturing HNI users who start their property search on familiar, high-volume platforms.
+                    </p>
+                    <ul class="list-disc list-inside text-sm text-stone-600 ml-4 space-y-1">
+                        <li><span class="font-semibold">Strategy:</span> Purchase <span class="text-green-700">"Premium Featured Listings"</span> for Sandalwood Springs and Coconut Grove Phase 2 to maximize visibility.</li>
+                    </ul>
+                </div>
+
+                <!-- Niche Farmland Portals -->
+                <div class="p-6 bg-white rounded-xl shadow-lg border border-stone-200 card-lift" data-animate>
+                    <div class="flex items-center space-x-3 mb-3">
+                        <i data-lucide="map-pin" class="text-green-700 w-6 h-6"></i>
+                        <h3 class="text-xl font-bold text-stone-800">Niche Farmland Portals (SFarmsIndia, Farm99)</h3>
+                    </div>
+                    <p class="text-sm leading-relaxed text-stone-700 mb-2">
+                        <span class="font-semibold">Effectiveness:</span> High-quality, low-volume leads. Users here are already dedicated prospects interested specifically in farmland investment.
+                    </p>
+                    <ul class="list-disc list-inside text-sm text-stone-600 ml-4 space-y-1">
+                        <li><span class="font-semibold">Strategy:</span> Ensure a detailed profile with high-resolution photos and clear legal documentation notes to capture the most dedicated prospects.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <div class="thematic-divider my-12"></div>
+
+        <!-- 6. Expected Outcome & Confidence Score -->
+        <section class="mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-stone-800 mb-10 text-center" data-animate>
+                Expected Outcome & Confidence Score
+            </h2>
+            
+            <div class="bg-white rounded-xl shadow-2xl overflow-hidden border-t-8 border-green-700" data-animate>
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-green-700 text-white">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Metric</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Expected Outcome</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Confidence</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider hidden sm:table-cell">Rationale</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-100 text-stone-700">
+                        <tr class="hover:bg-green-50/50">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">New Social Media Followers</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600">10+ (Quality Focus)</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-green-700 font-semibold">High</td>
+                            <td class="px-6 py-4 text-xs hidden sm:table-cell">Achievable through compelling, visual festive content and B2C Reels.</td>
+                        </tr>
+                        <tr class="hover:bg-green-50/50">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">Google Reviews</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600">3</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-amber-600 font-semibold">Moderate</td>
+                            <td class="px-6 py-4 text-xs hidden sm:table-cell">Achievable by actively requesting reviews from clients visiting the resort/site.</td>
+                        </tr>
+                        <tr class="hover:bg-green-50/50">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">Website Ranking (Top Keywords)</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600">10th ranking</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-amber-600 font-semibold">Moderate</td>
+                            <td class="px-6 py-4 text-xs hidden sm:table-cell">Achievable through structured content, though 20 days is a very short time frame for significant SEO uplift.</td>
+                        </tr>
+                        <tr class="hover:bg-green-50/50 bg-green-50">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-green-800">New Leads (from Meta Ads)</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-red-600 font-bold">5</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-green-700 font-semibold">High</td>
+                            <td class="px-6 py-4 text-xs hidden sm:table-cell">A very conservative target for ₹15k/day ad spend; we expect 10-15 leads easily.</td>
+                        </tr>
+                        <tr class="hover:bg-green-50/50">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">Good WhatsApp Responses</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600">3</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-green-700 font-semibold">High</td>
+                            <td class="px-6 py-4 text-xs hidden sm:table-cell">Achievable through the targeted weekly campaign to a warm, filtered lead list.</td>
+                        </tr>
+                        <tr class="hover:bg-green-50/50">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">Telecalling Appointment Interest</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600">10</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-green-700 font-semibold">High</td>
+                            <td class="px-6 py-4 text-xs hidden sm:table-cell">Achievable as telecalls are directed only at high-intent leads from the Meta form.</td>
+                        </tr>
+                        <tr class="hover:bg-green-50/50 bg-green-50">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-green-800">Fixed IVR Appointments</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-red-600 font-bold">3</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-green-700 font-semibold">High</td>
+                            <td class="px-6 py-4 text-xs hidden sm:table-cell">The manual triage system is designed to secure exactly these 3 fixed appointments with the B2B team.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="mt-10 p-6 bg-amber-50 rounded-xl border border-amber-400/70 shadow-lg text-center" data-animate>
+                <p class="text-xl font-bold text-stone-800">Overall Confidence: 90%</p>
+                <p class="text-lg text-stone-700 mt-2">
+                    The strategy focuses on the perfect combination of emotional urgency (Festivals) and financial security (Mr. Chandrappa's guarantee) required for the Bangalore HNI market.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-green-800 text-white p-6 text-center text-sm">
+        <p>&copy; 2025 MotherEarth Farmlands Digital Strategy by Pooja AI.</p>
+    </footer>
+
+    <!-- JavaScript for scroll animations -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Scroll Animation Logic
+        document.addEventListener("DOMContentLoaded", function() {
+            const elements = document.querySelectorAll('[data-animate]');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1 // Trigger when 10% of the element is visible
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target); // Stop observing once visible
+                    }
+                });
+            }, observerOptions);
+
+            elements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
